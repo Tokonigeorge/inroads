@@ -37,7 +37,7 @@ test.describe.serial("Quick capture", () => {
     await context.addCookies([{ ...sessionCookie(user), domain: "localhost", path: "/", httpOnly: false, secure: false, sameSite: "Lax" }]);
   });
 
-  test("one line becomes a touch and promises for someone you know", async ({ page, isMobile }) => {
+  test("one line becomes a touch and promises for someone you know", async ({ page, isMobile }, info) => {
     await page.goto("/today");
     await openCapture(page, isMobile);
     await sheet(page).getByLabel("What happened?").fill("Met Ada, partnerships @ Paystack, wants intro to Tola, follow up tomorrow");
@@ -45,7 +45,9 @@ test.describe.serial("Quick capture", () => {
     const review = sheet(page).getByRole("form", { name: "Check what was read" });
     await expect(review.getByText(/Read with AI/)).toBeVisible({ timeout: 15_000 });
     await expectAccessible(page);
-    await review.getByRole("radio", { name: /Ada Obi/ }).check();
+    // "Ada" fits only Ada Obi, so she's picked for you rather than "Someone new".
+    await expect(review.getByRole("radio", { name: /Ada Obi/ })).toBeChecked();
+    await sheet(page).screenshot({ path: info.outputPath("review.png") });
     await expect(review.getByLabel("Promise 1")).toHaveValue("Intro to Tola");
     await expect(review.getByLabel("Follow up on")).not.toHaveValue("");
     await review.getByRole("button", { name: "Save" }).click();

@@ -2,6 +2,19 @@
 
 Product and engineering calls made where the brief or prompt left room. Newest first. Each entry: decision, why, and how to reverse it.
 
+## 2026-11-30: capture finds the people you know
+
+220. **Quick capture and voice notes match people you already know** (reported by Azeez: "after recording, it asks to add a new person instead of matching it"). Before, a person was picked only when the line gave their full name exactly. The search covered one Space, and the AI never saw your contacts, so "Ada" for Ada Obi, a surname alone or a misheard name all defaulted to "Someone new". That created a duplicate and spent AI researching it. Now:
+    - A small scorer ranks names: exact; every word given is theirs ("Ada", "Obi"); one word shared; a near miss ("Tolu" for Toluwani); letters only. It ignores titles ("Dr", "Engr", "Alhaji") and accents.
+    - Candidates come from every Space. People in your other Spaces are offered only on a word match or near miss, labelled with their Space, and the touch is logged in their Space.
+    - The one candidate who fits at least as well as "every word given", with nobody else as close, is picked for you. Two Adas means you choose; a near miss is offered, never picked.
+    - The model is given up to 15 names of people you know that the line might mention, and told to use the listed name for a nickname, surname or misspelling. The prompt version is now capture@2.
+    - Without AI, a spoken lowercase line ("met tolu") uses the one known person whose name is in it.
+    - After a voice note the review shows what was heard. Choosing "Someone new" while candidates are listed reminds you to pick them instead.
+    - Opening capture from a Space now starts in that Space.
+
+    No database changes. Reverse by restoring the exact-name pick and the single-Space search.
+
 ## 2026-11-15: Inroads 2, step 2: the Brief
 
 219. **The Brief shows your day from real data, and Inroads' first line is written without AI.** The Brief now has three parts. First, Inroads' message: the meeting with someone you know and the most urgent promise, with the overdue one first ("Two things matter today: Tunde at 6pm, and what you promised Chidera"). Second, Today: your meetings (time, who, a talking point or what you owe them) and the promises you owe, each linking to the event or person in the current app. Third, This week: people you were in touch with, promises you kept, and promises still open, counted Monday to today across every Space. The message is built from the same data as the rows. It costs nothing and is always right, and it waits for the agent loop to become a real summary. A calendar that needs reconnecting shows as a second message from Inroads. The blue banner still counts every card on Today and opens it until the Inbox moves in (step 3). No database changes. Avatars in the dark theme now use dark initials (white failed contrast on the lighter dark-theme colours), in the design system too.

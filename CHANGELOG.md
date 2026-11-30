@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Fixed: voice notes and quick capture add people you already know as new
+- Say or type just a first name, a surname or a nickname, and Inroads picks the person you already have when only one fits. If two people could fit, it asks.
+- It looks across all your Spaces, copes with misheard names and titles like "Dr", and shows what it heard after a voice note.
+
 ### Added: the Brief in Inroads 2
 - Inroads opens with what matters most today: who you're meeting and what you promised, overdue things first.
 - Today lists your meetings and the promises you owe, and This week shows people you were in touch with, promises kept and promises still open.
