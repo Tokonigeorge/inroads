@@ -22,12 +22,14 @@ const EXAMPLE = "Met Ada, partnerships @ Paystack, wants intro to Tola by Friday
 
 type Read = QuickReadResult & {
   offline?: boolean;
+  /** The line came from a voice note, so show what was heard. */
+  voice?: boolean;
   spaceId: string;
   line: string;
 };
 
 /** One line in, a reviewed person + touch + promises out. Nothing is saved until you press Save. */
-export function QuickCapture({ initialLine = "", onDone, hint = EXAMPLE, below }: { initialLine?: string; onDone: () => void; hint?: string; below?: ReactNode }) {
+export function QuickCapture({ initialLine = "", spaceId: openedIn, onDone, hint = EXAMPLE, below }: { initialLine?: string; spaceId?: string; onDone: () => void; hint?: string; below?: ReactNode }) {
   const { data: spaces } = useSpaces();
   const [read, setRead] = useState<Read | null>(null);
   // Before hydration the browser would submit the form itself (putting the line in the URL), so wait.
@@ -37,7 +39,8 @@ export function QuickCapture({ initialLine = "", onDone, hint = EXAMPLE, below }
   const form = useRef<HTMLFormElement>(null);
   const lineRef = useRef<HTMLTextAreaElement>(null);
   const options = spaces?.spaces ?? [];
-  const defaultSpace = spaces?.selectedId ?? options[0]?.id ?? "";
+  const defaultSpace = (openedIn && options.some((s) => s.id === openedIn) ? openedIn : null) ?? spaces?.selectedId ?? options[0]?.id ?? "";
+  const spoken = useRef(false);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,8 +66,10 @@ export function QuickCapture({ initialLine = "", onDone, hint = EXAMPLE, below }
           draft: body.draft,
           source: body.source ?? "rules",
           candidates: body.candidates ?? [],
+          suggestedId: body.suggestedId ?? null,
           spaceId,
           line,
+          voice: spoken.current,
         });
       else if (res.status === 422 || res.status === 401) setError(body.message ?? "That couldn't be read.");
       else throw new Error(String(res.status));
@@ -74,11 +79,14 @@ export function QuickCapture({ initialLine = "", onDone, hint = EXAMPLE, below }
         draft: parseQuickCapture(line, localToday()),
         source: "rules",
         candidates: [],
+        suggestedId: null,
         spaceId,
         line,
         offline: true,
+        voice: spoken.current,
       });
     } finally {
+      spoken.current = false;
       setBusy(false);
     }
   }
@@ -130,7 +138,10 @@ export function QuickCapture({ initialLine = "", onDone, hint = EXAMPLE, below }
         <VoiceButton
           disabled={busy || !ready}
           onText={(text) => lineRef.current && (lineRef.current.value = text.slice(0, MAX_LINE))}
-          onDone={() => form.current?.requestSubmit()}
+          onDone={() => {
+            spoken.current = true;
+            form.current?.requestSubmit();
+          }}
         />
       </form>
       {below}
@@ -146,8 +157,10 @@ type PromiseRow = {
   dueOn: string;
 };
 
-function defaultPick(candidates: QuickCandidate[], name: string | null) {
-  const exact = candidates.find((c) => name && c.name.toLowerCase() === name.toLowerCase());
+/** The person the server says clearly fits, else an exact name match, else someone new. */
+function defaultPick(read: Pick<Read, "candidates" | "suggestedId">, name: string | null) {
+  if (read.suggestedId && read.candidates.some((c) => c.id === read.suggestedId)) return read.suggestedId;
+  const exact = read.candidates.find((c: QuickCandidate) => name && c.name.toLowerCase() === name.toLowerCase());
   return exact?.id ?? "new";
 }
 
@@ -157,7 +170,7 @@ function QuickReviewForm({ read, spaceName, onBack, onDone }: { read: Read; spac
   const router = useRouter();
   const after = useAfterCapture();
   const uid = useId();
-  const [pick, setPick] = useState(() => defaultPick(read.candidates, d.name));
+  const [pick, setPick] = useState(() => defaultPick(read, d.name));
   const [name, setName] = useState(d.name ?? "");
   const [company, setCompany] = useState(d.company ?? "");
   const [position, setPosition] = useState(d.position ?? "");
@@ -188,7 +201,8 @@ function QuickReviewForm({ read, spaceName, onBack, onDone }: { read: Read; spac
     // Around midnight your profile's time zone can be a day ahead of this browser's, so allow a day.
     if (withTouch && touchOn > addDays(today, 1)) return setError("A touch can't be in the future. Add it as a follow-up instead.");
     const review: QuickReview = {
-      spaceId: read.spaceId,
+      // Someone from another Space: log it where they are.
+      spaceId: existing?.spaceId ?? read.spaceId,
       person: existing ? { kind: "existing", id: existing.id, name: existing.name } : { kind: "new", name: personName, company, position, whereMet: "" },
       touch: withTouch ? { type: touchType, occurredOn: touchOn, summary } : null,
       promises: promises.filter((p) => p.include).map((p) => ({ text: p.text, owner: p.owner, dueOn: p.dueOn || null })),
@@ -221,6 +235,11 @@ function QuickReviewForm({ read, spaceName, onBack, onDone }: { read: Read; spac
   return (
     <form onSubmit={save} className="grid gap-5" noValidate aria-label="Check what was read">
       <p className="text-small text-muted">
+        {read.voice ? (
+          <>
+            Heard: <q className="text-text">{read.line}</q>{" "}
+          </>
+        ) : null}
         {read.offline ? "Read on this device (you're offline). " : read.source === "ai" ? "Read with AI. " : ""}
         Check it, then save{spaceName ? ` to ${spaceName}` : ""}.{" "}
         <button type="button" onClick={onBack} className="font-[550] text-accent hover:underline">
@@ -238,6 +257,7 @@ function QuickReviewForm({ read, spaceName, onBack, onDone }: { read: Read; spac
                 <span>
                   <span className="font-[550]">{c.name}</span>
                   {c.detail ? <span className="text-muted"> · {c.detail}</span> : null}
+                  {c.space ? <span className="text-muted"> · in {c.space}</span> : null}
                 </span>
               </label>
             ))}
@@ -247,6 +267,7 @@ function QuickReviewForm({ read, spaceName, onBack, onDone }: { read: Read; spac
             </label>
           </div>
         ) : null}
+        {pick === "new" && read.candidates.length ? <p className="text-small text-muted">Already know them? Pick them above so they aren&apos;t added twice.</p> : null}
         {pick === "new" ? (
           <div className="grid gap-3 sm:grid-cols-3">
             <Field label="Name">{({ id }) => <Input id={id} value={name} onChange={(e) => setName(e.target.value)} maxLength={120} autoComplete="off" />}</Field>

@@ -58,6 +58,7 @@ export function CaptureProvider({ children }: { children: ReactNode }) {
           <QuickCapture
             key={state.key}
             initialLine={state.line}
+            spaceId={state.spaceId}
             onDone={close}
             below={
               <div className="grid gap-1 border-t border-border pt-4">

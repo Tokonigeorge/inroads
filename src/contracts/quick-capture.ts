@@ -36,9 +36,12 @@ export const quickReadSchema = z.object({
   spaceId: z.string().uuid(),
 });
 
-export type QuickCandidate = { id: string; name: string; detail: string };
+/** A person the line could be about. `spaceId` is a Space they belong to; `space` names it when it isn't the one chosen. */
+export type QuickCandidate = { id: string; name: string; detail: string; spaceId: string; space?: string };
 export type QuickReadResult = {
   draft: z.output<typeof quickDraftSchema>;
   source: "ai" | "rules";
   candidates: QuickCandidate[];
+  /** The one candidate who clearly fits, picked for you; null when you should choose. */
+  suggestedId: string | null;
 };
