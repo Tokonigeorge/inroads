@@ -1,16 +1,16 @@
 # Inroads 2 design system
 
-The source of truth for Inroads 2's look (DECISIONS #215). Published copies: the design system and clickable prototype artifacts linked from the product map.
+The source of truth for Inroads 2's look (DECISIONS #215, Cream day from #221). Published copies: the design system and clickable prototype artifacts linked from the product map.
 
-- `tokens.json`: colours (light and dark), type, spacing, radius, shadows, motion timing. Every text pair is checked for contrast in `src/features/v2/build-css.test.ts`.
-- `components.css`: component styles and motion (watercolour wash, scenes, bubbles, cards, rows, input, toasts, loading, celebrate).
+- `tokens.json`: colours (light only for now), type, spacing, radius, shadows, motion timing. Every text pair is checked for contrast in `src/features/v2/build-css.test.ts`.
+- `components.css`: component styles and motion (shapes and stickers, buttons, move cards, receipts, bubbles, rows, input, toasts, loading, celebrate).
 - `motion.md`: when and how things move.
-- `prototype.html`, `product-map.html`: the clickable prototype and the full product map, as published.
+- `prototype.html`, `product-map.html`: the clickable prototype and the full product map, as published. The prototype still shows the earlier watercolour look; the flows hold, the look is Cream day.
 - After changing `tokens.json` or `components.css`, run `pnpm build:v2-css` to regenerate `src/features/v2/v2.css`.
 
 ## Brand book
 
-Inroads 2 is a relationship app that does the work with you: it notices, prepares and drafts, and you approve. The look is **Dex's calm and Boardy's confidence**: warm paper, room to breathe and soft watercolour washes, with one bright blue, big tight headlines and big friendly numbers. Soft tinted cards and a little bounce keep it fun without shouting.
+Inroads 2 is a relationship app that does the work with you: it notices, prepares and drafts, and you approve. The look is **Cream day**: soft because it's flat and rounded, fun because of one script word and a small sticker, calm because there's room. Blue is used boldly but only for what you act on.
 
 ## Content fundamentals
 
@@ -24,34 +24,42 @@ Inroads 2 is a relationship app that does the work with you: it notices, prepare
 
 ## Visual foundations
 
-**Colour.** Pages sit on `paper`; plain cards, bubbles and lists on `surface`; wells on `surface-sunk`. Text is `ink`, secondary text `ink-muted`. `blue` is the only strong colour: the main action, Inroads' mark, your own bubbles, links, the ready banner and focus. Everything else is a soft tint by kind of thing: `peach` for moments about people, `butter` for intros and your own notes, `mint` for done and sent, `lilac` for meetings and events, `blue-soft` for what Inroads is doing. Labels on a tint use its `on-` colour. Avatars use `violet`, `tomato`, `leaf`, `blue`, `sun`. `sun` is for celebration only. `danger` only for delete and errors, with the word.
+**Colour.** Pages are `paper` (warm cream, never white). Cards, rows and the input are `surface` (white) with a `line` edge; your own messages and quiet fills are `surface-sunk`. Text is `ink`, secondary text `ink-muted`.
+- `blue` means "act on this": move cards (blue with cream text and cream buttons), the selected tab, links. Nothing decorative is blue.
+- `tomato` is the one script word per screen (the name in the greeting, a celebration) and at most one small sticker.
+- `butter` is for faces only: avatars without a photo, and your own avatar.
+- `lilac` carries why-tags; `mint` done and sent; `peach` due and overdue. Each has an `on-` colour for its text.
+- The main button by day is `ink` on cream. `danger` only for delete and errors, with the word.
 
-**Watercolour.** Dex's calm comes from paint, in our own pigments (`wash-sky`, `wash-peach`, `wash-sage`, `wash-sand`): a Wash behind the top of the Brief, a person page and onboarding; no drawn scenes until there are real illustrations (the code-drawn hills were retired, DECISIONS #217); a faint bloom in the corner of tinted cards; ink that blooms from your finger when you approve. Washes are mottled like real paper and carry a fine grain. Never behind running text, one wash per screen.
+**Light only, for now.** There is no dark theme yet. Every colour is a token, so a dark theme (the near-black "Quiet" option is the starting point) can be added later without touching screens.
 
-**Type.** Geist throughout, as Boardy does: `display-xl` (40px, very tight) once per screen for the greeting, with the name in `blue`; `count` (56px) for big friendly numbers; `display-l` for screen titles and a person's name; `title` for cards and rows. Read in `body`; reasons in `small`; the person story in `story`; reason tags in `tag`. Times and days in `time` and section labels in `label` (Geist Mono).
+**Shapes and stickers.** Flat `blob` circles sit behind headers, cut off by the edge. Stickers (a flower, a heart, a smile) are small, bob gently and appear only where something good happened, at most one per screen. No watercolour, no gradients, no drawn scenes.
 
-**Shape.** Generous rounding: `radius-lg` (24px) for cards, lists and the banner; `radius-md` (16px) for drafts, notes and inputs; `radius-bubble` for messages with the speaker's corner at `radius-sm`; `radius-pill` for buttons, chips, tags and avatars.
+**Type.** Headlines in Bricolage Grotesque, heavy and tight: `display-xl` once per screen for the greeting, `display-l` for titles and names, `section` for section headers, `title` for cards and rows. Text in DM Sans: `body`, `small`, `tag`. The wordmark and the one script word are Shrikhand. No uppercase labels.
 
-**Elevation.** Barely there: `shadow-card` (a 1px soft shadow) on plain surfaces; tinted cards have none. `shadow-float` for the one input and toasts. The primary button and the ready banner sit on a hard `blue-deep` shadow they press into: the one Owambe-style touch.
+**Shape.** Generous rounding: `radius-lg` (24px) for cards, move cards, receipts and the banner; `radius-pill` for buttons, chips, tags, tabs and avatars.
 
-**Spacing and layout.** Phone gutter `space-4`; cards pad `space-4`; Inbox cards `space-5` apart; sections `space-6`; `space-12` of open paper above the greeting so the wash can breathe. Brief and Inbox are one column (max about 640px) on desktop too; People, Events and Goals use the width.
+**Elevation.** Flat. Cards on cream get a 1px `line` edge instead of a shadow; only the input and toasts float.
 
-**States.** Hover tints rows to `paper`. Primary buttons press down 2px; others squish to 0.96. Focus is a 2px solid `blue` ring, offset 2px. Disabled is 50% with a working label ("Sending…"). Empty states are the section's icon in a `blue-soft` circle and one line from Inroads.
+**Spacing and layout.** Phone gutter 18px; sections 22px apart. Brief and Input are one column (max about 640px) on desktop too; People and Events use the width. Four tabs at the bottom (Brief, People, Input, Events) under the one input; your photo at the top opens You.
 
-**Motion.** Things arrive with a gentle bounce, leave calmly, and Inroads visibly breathes while it works; paint drifts and blooms. Full rules in the Motion section.
+**States.** Hover tints rows to `paper`. Buttons squish to 0.96. Focus is a 2px solid `blue` ring, offset 2px. Disabled is 50% with a working label ("Sending…"). Empty states are the section's icon in a `blue-soft` circle and one line from Inroads.
+
+**Motion.** Things arrive with a gentle bounce and leave calmly; Inroads breathes while it works; stickers bob. Full rules in `motion.md`.
 
 ## Surfaces
 
-- **Brief:** a Wash, the date line, the greeting, Inroads' message, the ReadyBanner ("6 things ready for you"), then today's rows and this week's progress.
-- **Inbox:** filter chips, then ActionCards tinted by kind; the empty state when it's clear.
-- **People, Events, Goals:** calm row lists on `surface`, search and filters, the record in a sheet or panel.
-- **Person page:** PersonStory over a Wash, actions, "What Inroads is doing" (`blue-soft`), then promises, timeline, intros, goals. Every action from today's app stays.
+- **Brief:** a blob, the date pill, the greeting with the name in script, Inroads' message, the ReadyBanner ("6 things need you"), then today's rows and this week's tiles.
+- **All moves (on the Brief):** blue move cards with a why-tag and a ready draft; the empty state when it's clear.
+- **Input:** the one input, then receipt cards for what Inroads did, each part a chip you can tap to change.
+- **People, Events:** calm row lists on `surface`, search and filters, the record in a sheet or panel. Goals and settings are under You.
+- **Person page:** PersonStory under a blob, actions, "What Inroads is doing" (`blue-soft`), then promises, timeline, intros, goals. Every action from today's app stays.
 - **One input** floats on every screen. The forms stay one tap away.
 
 ## Iconography
 
-Lucide icons, 1.75px stroke, 18px in buttons and 20px in navigation, in the colour of the text beside them. No emoji as icons. The only drawn brand shapes are the Inroads mark (blue disc, white ring). No logo file yet: the name is set in `display-l`.
+Lucide icons, 1.75px stroke, 18px in buttons and 20px in navigation, in the colour of the text beside them. No emoji as icons. The wordmark is "inroads" set in Shrikhand; the Inroads mark (blue disc, cream ring) stays for Inroads' own messages.
 
 ## Accessibility
 
-Every text pair meets 4.5:1 in both themes (ratios are in each colour's note); controls and focus meet 3:1. Status never relies on colour alone: tags say why, due says "Today", strength shows a number and a word. Every motion has a reduced-motion version (120ms fade; drifting washes, breathing and blooms stop). Hit areas at least 40px; rows 44px.
+Every text pair meets 4.5:1 (checked in `build-css.test.ts`) (ratios are in each colour's note); controls and focus meet 3:1. Status never relies on colour alone: tags say why, due says "Today", strength shows a number and a word. Every motion has a reduced-motion version (120ms fade; breathing and stickers stop). Hit areas at least 40px; rows 44px.

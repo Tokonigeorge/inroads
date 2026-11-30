@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed: Inroads 2 has its new look
+- Cream pages, blue for what you act on, a script wordmark and your name in red script in the greeting. The watercolour is gone.
+- Four tabs: Brief, People, Input and Events. Your goals and settings are under your photo at the top.
+
 ### Fixed: voice notes and quick capture add people you already know as new
 - Say or type just a first name, a surname or a nickname, and Inroads picks the person you already have when only one fits. If two people could fit, it asks.
 - It looks across all your Spaces, copes with misheard names and titles like "Dr", and shows what it heard after a voice note.

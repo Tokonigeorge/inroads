@@ -2,6 +2,18 @@
 
 Product and engineering calls made where the brief or prompt left room. Newest first. Each entry: decision, why, and how to reverse it.
 
+## 2026-11-30: Inroads 2 takes the Cream day look
+
+221. **Inroads 2 is Cream day, light only** (owner picked it from five rounds of options; inspired by Round and the owner's references: blue used boldly as a surface, cream instead of white, flat rounded shapes, stickers and one script word). The design system was rewritten:
+    - **Colours:** cream page, white cards with a hairline edge, ink text. Blue only for what you act on. One tomato script word a screen. Butter for faces only, lilac for why-tags.
+    - **Type:** Bricolage Grotesque headlines, DM Sans text, a Shrikhand wordmark.
+    - **Gone:** the watercolour wash, the tinted-card blooms and the hard button shadows. Flat blobs and a small sticker set replace them.
+    - **New components:** move card and receipt card, ready for the Brief's moves and the Input.
+    - **Frame:** four tabs (Brief, People, Input, Events), with goals and settings under You from your photo. This follows Azeez's design; Inbox becomes "All moves" on the Brief.
+    - **No dark theme yet:** the generator emits no dark block while no token has a dark value, and the dark options shown didn't land. Every colour is a token, so one can be added later.
+
+    The prototype file still shows the earlier look; its flows still hold.
+
 ## 2026-11-30: capture finds the people you know
 
 220. **Quick capture and voice notes match people you already know** (reported by Azeez: "after recording, it asks to add a new person instead of matching it"). Before, a person was picked only when the line gave their full name exactly. The search covered one Space, and the AI never saw your contacts, so "Ada" for Ada Obi, a surname alone or a misheard name all defaulted to "Someone new". That created a duplicate and spent AI researching it. Now:

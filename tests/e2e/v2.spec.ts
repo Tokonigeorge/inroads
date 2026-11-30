@@ -31,7 +31,7 @@ test.describe.serial("Inroads 2", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/(Morning|Afternoon|Evening),\s*Azeez\./);
     await expect(page.getByRole("link", { name: /^\d+ things? needs? you today/ })).toHaveAttribute("href", "/today");
     // Inroads leads with what matters, then today's rows and the week.
-    await expect(page.locator(".ir-bubble").first()).toContainText("One thing matters most today: what you promised Tunde.");
+    await expect(page.locator(".v2-say").first()).toContainText("One thing matters most today: what you promised Tunde.");
     const today = page.getByRole("region", { name: "Today" });
     await expect(today.getByRole("link", { name: /You said you'd send the pricing deck/ })).toHaveAttribute("href", /\/people\//);
     const week = page.getByRole("region", { name: "This week" });
@@ -52,9 +52,12 @@ test.describe.serial("Inroads 2", () => {
 
   test("tabs not moved yet say so and link to the same place in the current app", async ({ page }, info) => {
     await page.goto("/v2");
-    await page.getByRole("navigation", { name: "Inroads 2" }).getByRole("link", { name: "Inbox" }).click();
-    await expect(page.getByRole("heading", { name: "Inbox", level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Open Today in the current app" })).toHaveAttribute("href", "/today");
+    await page.getByRole("navigation", { name: "Inroads 2" }).getByRole("link", { name: "Input" }).click();
+    await expect(page.getByRole("heading", { name: "Input", level: 1 })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Open Capture in the current app" })).toHaveAttribute("href", "/today?capture=1");
+    // Goals and settings live under You, from your photo.
+    await page.getByRole("link", { name: "You: goals, profile and settings" }).click();
+    await expect(page.getByRole("heading", { name: "You", level: 1 })).toBeVisible();
     await expectAccessible(page);
     await page.goto("/v2/people");
     await page.emulateMedia({ colorScheme: "dark" });
