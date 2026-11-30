@@ -4,6 +4,7 @@ import { weekOf } from "@/domain/goal-progress";
 import { hourIn } from "@/domain/greeting";
 import { formatTime } from "@/domain/zoned";
 import { briefMessage } from "@/features/v2/brief-message";
+import { TopBar } from "@/features/v2/top-bar";
 import { requireUser } from "@/server/auth";
 import { db } from "@/server/db/client";
 import * as t from "@/server/db/schema";
@@ -25,22 +26,13 @@ export default function BriefPage() {
   );
 }
 
-function Top() {
-  return (
-    <div className="v2-top">
-      <span className="v2-brand"><span className="ir-mark" style={{ ["--size" as string]: "22px" }} />Inroads 2</span>
-      <Link href="/today">Back to the current app</Link>
-    </div>
-  );
-}
-
 /** While the brief loads: the painted header and soft skeletons in the shape of what's coming. */
 function BriefLoading() {
   return (
     <main className="v2-page" aria-busy="true">
       <header className="v2-head">
-        <div className="ir-wash ir-wash--fade" />
-        <Top />
+        <span className="ir-blob" />
+        <TopBar />
         <span className="ir-skel" style={{ display: "block", height: 12, width: 140, marginBottom: 10 }} />
         <span className="ir-skel" style={{ display: "block", height: 72, width: 220 }} />
       </header>
@@ -80,37 +72,26 @@ async function Brief() {
   return (
     <main className="v2-page">
       <header className="v2-head">
-        <div className="ir-wash ir-wash--fade" />
-        <Top />
-        <p className="v2-date">{dateLine(data.tz)} · Daily brief</p>
+        <span className="ir-blob" />
+        <TopBar />
+        <span className="ir-pill v2-date ir-over">{dateLine(data.tz)} · Daily brief</span>
         <h1 className="v2-hello">
-          {hello},
+          {hello}
           {data.first ? (
             <>
-              <br />
-              <span>{data.first}.</span>
+              , <span className="ir-script">{data.first}</span>.
             </>
-          ) : null}
+          ) : (
+            "."
+          )}
         </h1>
-      </header>
-
-      <div className="ir-thread">
-        <div className="ir-msg">
-          <span className="ir-mark" />
-          <p className="ir-bubble">
-            {message.map((m, i) => (m.bold ? <b key={i}>{m.text}</b> : <span key={i}>{m.text}</span>))}
-          </p>
-        </div>
+        <p className="v2-say ir-over">{message.map((m, i) => (m.bold ? <b key={i}>{m.text}</b> : <span key={i}>{m.text}</span>))}</p>
         {data.reconnect.length ? (
-          <div className="ir-msg" role="alert">
-            <span className="ir-mark" />
-            <p className="ir-bubble">
-              <b>Your calendar has stopped syncing.</b> Google needs you to sign in again ({data.reconnect.join(", ")}).{" "}
-              <Link href="/settings/connections">Reconnect</Link>
-            </p>
-          </div>
+          <p className="v2-say ir-over" role="alert">
+            <b>Your calendar has stopped syncing.</b> Google needs you to sign in again ({data.reconnect.join(", ")}). <Link href="/settings/connections">Reconnect</Link>
+          </p>
         ) : null}
-      </div>
+      </header>
 
       {data.nudges.length ? (
         <Link href="/today" className="ir-ready">
@@ -137,7 +118,7 @@ async function Brief() {
               return (
                 <li key={`${a.eventId}:${a.occurrenceOn}`}>
                   <Link href={`/rooms/${a.eventId}`} className="ir-row">
-                    <Initials name={who?.name ?? a.title} tone={who ? undefined : "blue"} />
+                    <Initials name={who?.name ?? a.title} tone={who ? "sun" : "blue"} />
                     <span className="v2-row-text">
                       <span className="ir-row__name">{who && a.attendees.length === 1 ? `${a.title} · ${first(who.name)}` : a.title}</span>
                       {meta.length ? <span className="ir-row__meta">{meta.join(" · ")}</span> : null}
@@ -169,15 +150,15 @@ async function Brief() {
           <Link href="/today?view=week">Weekly brief</Link>
         </h2>
         <dl className="v2-stats">
-          <div className="v2-stat v2-stat--sky">
+          <div className="v2-stat v2-stat--a">
             <dt>people you were in touch with</dt>
             <dd>{data.week.talkedTo}</dd>
           </div>
-          <div className="v2-stat v2-stat--sage">
+          <div className="v2-stat v2-stat--b">
             <dt>{data.week.promisesKept === 1 ? "promise kept" : "promises kept"}</dt>
             <dd>{data.week.promisesKept}</dd>
           </div>
-          <div className="v2-stat v2-stat--peach">
+          <div className="v2-stat v2-stat--c">
             <dt>{data.week.promisesOpen === 1 ? "promise still open" : "promises still open"}</dt>
             <dd>{data.week.promisesOpen}</dd>
           </div>

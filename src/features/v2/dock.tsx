@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Inbox, Mic, Sun, Target, Users } from "lucide-react";
+import { CalendarDays, Mic, Sun, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -8,15 +8,15 @@ import { useCapture } from "@/features/shell/capture-sheet";
 
 const tabs = [
   { href: "/v2", label: "Brief", Icon: Sun },
-  { href: "/v2/inbox", label: "Inbox", Icon: Inbox },
   { href: "/v2/people", label: "People", Icon: Users },
+  { href: "/v2/input", label: "Input", Icon: Mic },
   { href: "/v2/events", label: "Events", Icon: CalendarDays },
-  { href: "/v2/goals", label: "Goals", Icon: Target },
 ] as const;
 
 /**
  * The bottom of every Inroads 2 screen: the one input (anything you type goes to quick capture,
- * which works out whether it's a person, a touch or a promise) and the five tabs.
+ * which works out whether it's a person, a touch or a promise) and the four tabs. Goals and settings
+ * are under You, from your photo at the top.
  */
 export function Dock() {
   const pathname = usePathname();

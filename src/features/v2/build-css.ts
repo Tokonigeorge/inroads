@@ -17,11 +17,12 @@ type Tokens = {
   type: { families: Record<string, string> };
 };
 
-/** Geist comes from next/font (already loaded by the root layout); fall back to the named stacks. */
+/** The faces come from next/font (Bricolage from the root layout, DM Sans and Shrikhand from the v2 layout). */
 const FONTS: Record<string, string> = {
-  display: 'var(--font-geist), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif',
-  body: 'var(--font-geist), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif',
-  mono: 'var(--font-geist-mono), "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace',
+  display: 'var(--font-bricolage), "Bricolage Grotesque", "DM Sans", system-ui, sans-serif',
+  body: 'var(--font-dm-sans), "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif',
+  script: 'var(--font-shrikhand), "Shrikhand", cursive',
+  mono: 'var(--font-dm-sans), "DM Sans", system-ui, sans-serif',
 };
 
 const themed = (t: Token, theme: "light" | "dark") => (typeof t.value === "string" ? t.value : t.value[theme]);
@@ -30,6 +31,8 @@ export function buildV2Css(tokens: Tokens, components: string): string {
   const colours = [...tokens.color.tokens, ...tokens.shadow.tokens];
   const fixed = [...tokens.spacing.tokens, ...tokens.radius.tokens, ...tokens.duration.tokens, ...tokens.easing.tokens];
   const light = colours.map((t) => `  --${t.name}: ${themed(t, "light")};`);
+  // Light only until a dark theme is designed: no token has a dark value, so no dark block.
+  const hasDark = colours.some((t) => typeof t.value !== "string");
   const dark = colours.map((t) => `    --${t.name}: ${themed(t, "dark")};`);
   const rest = [...fixed.map((t) => `  --${t.name}: ${t.value};`), ...Object.keys(tokens.type.families).map((k) => `  --font-${k}: ${FONTS[k] ?? tokens.type.families[k]};`)];
 
@@ -47,12 +50,7 @@ export function buildV2Css(tokens: Tokens, components: string): string {
     "  background: var(--paper);",
     "  color: var(--ink);",
     "}",
-    "@media (prefers-color-scheme: dark) {",
-    "  .v2 {",
-    ...dark,
-    "    color-scheme: dark;",
-    "  }",
-    "}",
+    ...(hasDark ? ["@media (prefers-color-scheme: dark) {", "  .v2 {", ...dark, "    color-scheme: dark;", "  }", "}"] : []),
     body.trim(),
     "",
   ].join("\n");

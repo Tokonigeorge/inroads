@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarDays, Inbox, Target, Users } from "lucide-react";
+import { TopBar } from "@/features/v2/top-bar";
+import { CalendarDays, CircleUser, Mic, Users } from "lucide-react";
 
 /** The tabs Inroads 2 hasn't moved into yet: what's coming, and a way to the same thing in the current app. */
 const SECTIONS = {
-  inbox: { Icon: Inbox, title: "Inbox", soon: "Your Inbox is coming next: everything Inroads has ready for you, to approve in a tap.", classic: { href: "/today", label: "Open Today" } },
-  people: { Icon: Users, title: "People", soon: "People moves here soon, with each person's page told as a story.", classic: { href: "/people", label: "Open People" } },
+  people: { Icon: Users, title: "People", soon: "People moves here soon, with each person's page led by your next move.", classic: { href: "/people", label: "Open People" } },
+  input: { Icon: Mic, title: "Input", soon: "Tell Inroads anything here: say or type what happened, and it logs it for you. Coming next.", classic: { href: "/today?capture=1", label: "Open Capture" } },
   events: { Icon: CalendarDays, title: "Events", soon: "Events move here after People.", classic: { href: "/rooms", label: "Open Events" } },
-  goals: { Icon: Target, title: "Goals", soon: "Goals become campaigns here later on.", classic: { href: "/goals", label: "Open Goals" } },
+  you: { Icon: CircleUser, title: "You", soon: "Your goals, profile and settings move here.", classic: { href: "/goals", label: "Open Goals" } },
 } as const;
 
 type Section = keyof typeof SECTIONS;
@@ -29,12 +30,9 @@ export default async function ComingSoon({ params }: PageProps<"/v2/[section]">)
   return (
     <main className="v2-page">
       <header className="v2-head">
-        <div className="ir-wash ir-wash--fade" />
-        <div className="v2-top">
-          <span className="v2-brand"><span className="ir-mark" style={{ ["--size" as string]: "22px" }} />Inroads 2</span>
-          <Link href="/today">Back to the current app</Link>
-        </div>
-        <h1 className="v2-title">{s.title}</h1>
+        <span className="ir-blob" />
+        <TopBar />
+        <h1 className="v2-title ir-over">{s.title}</h1>
       </header>
       <section className="v2-soon" aria-label="Coming soon">
         <span className="v2-soon__icon"><s.Icon aria-hidden strokeWidth={1.75} /></span>
