@@ -4,6 +4,9 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Security: Next.js 16.4.3 → 16.4.6
+- Upgraded Next.js (and its lint config) to the patched release for a published security advisory. No code changes were needed.
+
 ### Changed: Inroads 2 has its new look
 - Cream pages, blue for what you act on, a script wordmark and your name in red script in the greeting. The watercolour is gone.
 - Four tabs: Brief, People, Input and Events. Your goals and settings are under your photo at the top.
