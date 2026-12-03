@@ -2,6 +2,10 @@
 
 Product and engineering calls made where the brief or prompt left room. Newest first. Each entry: decision, why, and how to reverse it.
 
+## 2026-12-03: blue moments
+
+222. **Cream day gets blue moments in Inroads' original royal blue** (owner and Azeez both aligned on the royal blue of Azeez's month recap, and chose "cream days, blue moments" over blue everywhere). Cream stays the everyday page. The top of the Brief, recaps and celebrations become a `royal` (#1240a8) surface with white text, and the selected tab is royal. Move cards, buttons on cream and the ready banner use `blue` (#1a56db), the original Inroads blue, instead of the brighter #3b5bf2. The script word is white on blue and tomato on cream. "Butter" is now the soft #fbefc8 from the recap, used for faces and progress; the owner asked for no bright yellow, so `sun` is the same soft butter. Still light only.
+
 ## 2026-11-30: Inroads 2 takes the Cream day look
 
 221. **Inroads 2 is Cream day, light only** (owner picked it from five rounds of options; inspired by Round and the owner's references: blue used boldly as a surface, cream instead of white, flat rounded shapes, stickers and one script word). The design system was rewritten:

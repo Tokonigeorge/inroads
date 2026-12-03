@@ -5,6 +5,14 @@
 /* Header: a soft cream shape cut off by the corner, the wordmark, the greeting. */
 .v2-head { position: relative; margin: 0 calc(-1 * max(18px, env(safe-area-inset-left, 0px))); padding: calc(22px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-left, 0px)) 6px; overflow: hidden; display: grid; gap: 14px; }
 .v2-head .ir-blob { width: 260px; height: 260px; right: -110px; top: -110px; }
+/* The Brief's header is a blue moment: a royal panel with rounded bottom corners. */
+.v2-head.ir-royal { border-radius: 0 0 32px 32px; padding-bottom: 26px; margin-bottom: 4px; }
+.v2-head.ir-royal .v2-logo, .v2-head.ir-royal .v2-hello { color: var(--on-blue); }
+.v2-head.ir-royal .v2-top a { color: var(--on-royal-muted); }
+.v2-head.ir-royal .v2-top a:hover { color: var(--on-blue); }
+.v2-head.ir-royal .v2-say { color: var(--on-royal-muted); }
+.v2-head.ir-royal .v2-say b, .v2-head.ir-royal .v2-say a { color: var(--on-blue); }
+.v2-head.ir-royal .v2-me { box-shadow: inset 0 0 0 2px var(--royal); }
 .v2-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
 .v2-top__end { display: inline-flex; align-items: center; gap: 12px; }
 .v2-top a { font: 500 13px/1 var(--font-body); color: var(--ink-muted); text-decoration: none; padding: 8px 0; }
@@ -24,7 +32,7 @@
 .v2-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; width: 100%; max-width: 640px; margin: 0 auto; }
 .v2-tab { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 48px; border-radius: 999px; font: 500 12px/14px var(--font-body); color: var(--ink-muted); text-decoration: none; }
 .v2-tab svg { width: 20px; height: 20px; }
-.v2-tab[aria-current="page"] { background: var(--blue); color: var(--on-blue); }
+.v2-tab[aria-current="page"] { background: var(--royal); color: var(--on-blue); }
 
 /* Sections and rows. */
 .v2-sec { display: grid; gap: 10px; }
@@ -47,5 +55,5 @@
 .v2-soon h2 { margin: 0; font: 800 24px/1.1 var(--font-display); letter-spacing: -0.03em; }
 .v2-soon p { margin: 0; color: var(--ink-muted); max-width: 32em; }
 .v2 a.ir-btn, .v2 a.ir-ready { text-decoration: none; }
-@media (min-width: 700px) { .v2-head .ir-blob { display: none; } }
+@media (min-width: 700px) { .v2-head:not(.ir-royal) .ir-blob { display: none; } }
 @media (max-width: 420px) { .v2-top a:not(.v2-me) { font-size: 12px; } .v2-hello { font-size: 29px; } }
