@@ -460,6 +460,16 @@ export async function addPromise(tx: Tx, userId: string, raw: PromiseInput): Pro
   return { ok: true, data: { id: d.id } };
 }
 
+/** How often to keep in touch with someone in one Space. Only their own setting changes. */
+export async function setKeepInTouch(tx: Tx, d: { personId: string; spaceId: string; cadenceDays: number }): Promise<Result<{ id: string }>> {
+  const rows = await tx
+    .update(t.personSpaces)
+    .set({ cadenceDays: d.cadenceDays })
+    .where(and(eq(t.personSpaces.personId, d.personId), eq(t.personSpaces.spaceId, d.spaceId)))
+    .returning({ id: t.personSpaces.personId });
+  return rows.length ? { ok: true, data: { id: d.personId } } : fail("They aren't in that Space.");
+}
+
 export async function setPromiseDone(tx: Tx, id: string, done: boolean) {
   const [c] = await tx.update(t.commitments).set({ doneAt: done ? new Date() : null }).where(eq(t.commitments.id, id)).returning({ userId: t.commitments.userId, kind: t.commitments.kind });
   // An intro that happened: remember who introduced you and move them on the goal.

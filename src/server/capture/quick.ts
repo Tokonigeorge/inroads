@@ -99,7 +99,7 @@ export async function nameCandidates(tx: Tx, spaceId: string, name: string | nul
 }
 
 /** Names of people you know that this line might mention, for the model to match against. */
-async function knownNamesIn(tx: Tx, line: string, spaceId: string): Promise<string[]> {
+export async function knownNamesIn(tx: Tx, line: string, spaceId: string): Promise<string[]> {
   const words = lineWords(line);
   const people = await peopleNamed(tx, words, spaceId, 60);
   return people

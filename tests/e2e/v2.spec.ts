@@ -52,9 +52,9 @@ test.describe.serial("Inroads 2", () => {
 
   test("tabs not moved yet say so and link to the same place in the current app", async ({ page }, info) => {
     await page.goto("/v2");
-    await page.getByRole("navigation", { name: "Inroads 2" }).getByRole("link", { name: "Input" }).click();
-    await expect(page.getByRole("heading", { name: "Input", level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Open Capture in the current app" })).toHaveAttribute("href", "/today?capture=1");
+    await page.getByRole("navigation", { name: "Inroads 2" }).getByRole("link", { name: "Events" }).click();
+    await expect(page.getByRole("heading", { name: "Events", level: 1 })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Open Events in the current app" })).toHaveAttribute("href", "/rooms");
     // Goals and settings live under You, from your photo.
     await page.getByRole("link", { name: "You: goals, profile and settings" }).click();
     await expect(page.getByRole("heading", { name: "You", level: 1 })).toBeVisible();
@@ -71,13 +71,29 @@ test.describe.serial("Inroads 2", () => {
     await expect(page.getByRole("heading", { name: "This page could not be found." })).toBeVisible();
   });
 
-  test("the one input hands what you typed to quick capture", async ({ page }) => {
+  test("the one input reads a note on the Input screen, and you confirm it in one tap", async ({ page }, info) => {
     await page.goto("/v2");
-    const input = page.getByLabel("Tell Inroads what happened");
-    await input.fill("Met Ada from Paystack at the mixer");
+    const input = page.getByLabel("Tell Inroads what happened").first();
+    await input.fill("Had coffee with Tunde, keep in touch every 2 weeks, I'll send the deck Friday");
     await input.press("Enter");
-    const sheet = page.getByRole("dialog");
-    await expect(sheet).toBeVisible();
-    await expect(sheet.getByRole("textbox").first()).toHaveValue("Met Ada from Paystack at the mixer");
+    await expect(page).toHaveURL(/\/v2\/input\?line=/);
+    // Tunde Bakare is the one person who fits, so he's picked; everything is ticked.
+    const card = page.getByRole("article", { name: "Tunde Bakare" });
+    await expect(card).toBeVisible({ timeout: 15_000 });
+    await expect(card.getByRole("checkbox", { name: "Log a touch" })).toBeChecked();
+    await expect(card.getByRole("combobox", { name: "How often" })).toHaveValue("14");
+    await expect(card.getByRole("textbox", { name: "Promise" })).toHaveValue("Send the deck");
+    await expectAccessible(page);
+    await page.screenshot({ path: info.outputPath("v2-input.png"), fullPage: true });
+    await page.getByRole("button", { name: "Save all" }).click();
+    const saved = page.getByRole("status");
+    await expect(saved).toContainText("Logged a coffee with Tunde");
+    await expect(saved).toContainText("Keep in touch with Tunde every 2 weeks");
+    await expect(saved).toContainText("You owe Tunde: Send the deck");
+    await page.screenshot({ path: info.outputPath("v2-input-saved.png"), fullPage: true });
+    const { sql } = e2eDb();
+    const [row] = await sql`select ps.cadence_days from person_spaces ps join people p on p.id = ps.person_id where p.user_id = ${user.id} and p.name = 'Tunde Bakare'`;
+    await sql.end();
+    expect(row.cadence_days).toBe(14);
   });
 });

@@ -2,9 +2,8 @@
 
 import { CalendarDays, Mic, Sun, Users } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { useCapture } from "@/features/shell/capture-sheet";
 
 const tabs = [
   { href: "/v2", label: "Brief", Icon: Sun },
@@ -14,13 +13,13 @@ const tabs = [
 ] as const;
 
 /**
- * The bottom of every Inroads 2 screen: the one input (anything you type goes to quick capture,
- * which works out whether it's a person, a touch or a promise) and the four tabs. Goals and settings
+ * The bottom of every Inroads 2 screen: the one input (anything you type goes to the Input screen,
+ * which sorts it into people and what to remember) and the four tabs. Goals and settings
  * are under You, from your photo at the top.
  */
 export function Dock() {
   const pathname = usePathname();
-  const capture = useCapture();
+  const router = useRouter();
   const [line, setLine] = useState("");
   return (
     <div className="v2-dock">
@@ -28,13 +27,14 @@ export function Dock() {
         className="ir-input"
         onSubmit={(e) => {
           e.preventDefault();
-          capture.open({ line: line.trim() || undefined });
+          const said = line.trim();
+          router.push(said ? `/v2/input?line=${encodeURIComponent(said)}` : "/v2/input");
           setLine("");
         }}
       >
         <input value={line} onChange={(e) => setLine(e.target.value)} placeholder="Tell Inroads what happened…" aria-label="Tell Inroads what happened" enterKeyHint="send" />
-        {/* The capture sheet has the voice note; the mic opens it there for now. */}
-        <button type="button" className="ir-mic" aria-label="Record a voice note" onClick={() => capture.open({})}>
+        {/* The Input screen has the voice note. */}
+        <button type="button" className="ir-mic" aria-label="Record a voice note" onClick={() => router.push("/v2/input")}>
           <Mic aria-hidden />
         </button>
       </form>
