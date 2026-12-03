@@ -2,6 +2,24 @@
 
 Product and engineering calls made where the brief or prompt left room. Newest first. Each entry: decision, why, and how to reverse it.
 
+## 2026-12-03: Inroads 2, step 3: Input
+
+223. **Input reads what you say into people and what to remember, and you confirm it in one tap** (Azeez's design, section C; the owner's own voice notes are the first test cases). One call to the fast model (prompt `input@1`) turns a note, often a rambling voice note, into the people it's about and actions for each:
+    - **Actions:** log a touch, a promise either way, a follow-up date, how often to keep in touch ("every 2 weeks" is 14 days), a promise done, progress on a promise, and putting someone on a goal.
+    - **What the model sees:** the names of people you know that the note might mention, and your goals. Nothing else of your data.
+    - **Matching on the server:**
+      - People go through the same matcher as quick capture (#220).
+      - "Done" and "progress" are matched to an open promise of the person who clearly fits.
+      - A goal is matched by its words.
+      - Anything that can't be matched is shown, unticked, with a way to fix it.
+    - **Messy notes:** someone with no name yet ("the creative lead who made the chair") is kept with a description and where you met, and the card asks for the name. Several people from one event each get a card. Filler is ignored.
+    - **Confirm, then save:** nothing saves before you confirm. Saving uses the offline outbox, with two new capture kinds: `keep_in_touch` (sets that Space's reminder for the person) and `goal_link`.
+    - **Out of scope:** requests Input can't handle (general questions, finding people, drafting) get one plain sentence, not an answer. Finding and drafting come to Input next.
+    - **Without AI:** the quick-capture rules read the note as one person.
+    - **Entry points:** the bottom input on every Inroads 2 screen opens Input with what you typed.
+
+    No database changes. AI usage counts under quick captures.
+
 ## 2026-12-03: blue moments
 
 222. **Cream day gets blue moments in Inroads' original royal blue** (owner and Azeez both aligned on the royal blue of Azeez's month recap, and chose "cream days, blue moments" over blue everywhere). Cream stays the everyday page. The top of the Brief, recaps and celebrations become a `royal` (#1240a8) surface with white text, and the selected tab is royal. Move cards, buttons on cream and the ready banner use `blue` (#1a56db), the original Inroads blue, instead of the brighter #3b5bf2. The script word is white on blue and tomato on cream. "Butter" is now the soft #fbefc8 from the recap, used for faces and progress; the owner asked for no bright yellow, so `sun` is the same soft butter. Still light only.

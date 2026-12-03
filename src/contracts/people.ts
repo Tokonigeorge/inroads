@@ -168,6 +168,10 @@ export const captureSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("promise"), data: promiseSchema }),
   z.object({ kind: z.literal("promise_done"), data: z.object({ id: z.string().uuid(), done: z.boolean() }) }),
   z.object({ kind: z.literal("promise_update"), data: promiseUpdateSchema }),
+  /** How often to keep in touch with someone in one Space, in days. Saying it again just sets it again. */
+  z.object({ kind: z.literal("keep_in_touch"), data: z.object({ personId: z.string().uuid(), spaceId: z.string().uuid(), cadenceDays: z.number().int().min(1).max(365) }) }),
+  /** Put someone on a goal (no-op if they're on it already). */
+  z.object({ kind: z.literal("goal_link"), data: z.object({ personId: z.string().uuid(), goalId: z.string().uuid() }) }),
 ]);
 export type Capture = z.input<typeof captureSchema>;
 

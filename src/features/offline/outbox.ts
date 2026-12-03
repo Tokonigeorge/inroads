@@ -46,7 +46,7 @@ async function post(capture: Capture): Promise<{ status: number; body: { ok: boo
   return { status: res.status, body: await res.json().catch(() => ({ ok: false })) };
 }
 
-const captureId = (c: Capture) => c.data.id;
+const captureId = (c: Capture) => ("id" in c.data ? c.data.id : `${c.kind}:${c.data.personId}`);
 
 /** Sends now, or queues for later when offline or the server is unreachable. */
 export async function sendCapture(capture: Capture): Promise<SendResult> {

@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Added: Input in Inroads 2
+- Say or type what happened, even as a long voice note, and Inroads sorts it into the people it's about: coffees and calls, promises either way, follow-ups, how often to keep in touch, promises done or in progress, and goals they could help with.
+- You check one card per person and save it all in one tap. People without a name yet are kept, and Inroads asks for the name.
+
 ### Changed: Inroads 2 gets blue moments
 - The top of the Brief is now a royal blue panel with your name in white script. Moves and buttons use Inroads' original blue, and there's no bright yellow anywhere.
 

@@ -26,6 +26,26 @@ function captureReply(p: string): FakeReply {
   };
 }
 
+/** Input: one person from the rules, plus "every N weeks" as a keep-in-touch rhythm. */
+function inputReply(p: string): FakeReply {
+  const today = /Today is \w+ (\d{4}-\d{2}-\d{2})/.exec(p)?.[1] ?? new Date().toISOString().slice(0, 10);
+  const note = p.split("THE NOTE:\n")[1] ?? "";
+  const d = parseQuickCapture(note, today);
+  const blank = { touchType: "other", date: "", text: "", owner: "me", everyDays: 0, goal: "" };
+  const weeks = /every (\d+) weeks?/i.exec(note);
+  return {
+    json: {
+      people: [{ ref: "p1", name: d.name ?? "", description: "", position: d.position ?? "", company: d.company ?? "", metAt: "" }],
+      actions: [
+        ...(d.touch ? [{ ...blank, kind: "touch", person: "p1", touchType: d.touch.type, date: d.touch.occurredOn ?? today, text: "Talked about the launch." }] : []),
+        ...d.promises.map((x) => ({ ...blank, kind: "promise", person: "p1", text: x.text, owner: x.owner, date: x.dueOn ?? "" })),
+        ...(weeks ? [{ ...blank, kind: "keep_in_touch", person: "p1", everyDays: Number(weeks[1]) * 7 }] : []),
+      ],
+      notHandled: "",
+    },
+  };
+}
+
 /** Ask your network: widen to the question's own words, then rank people who mention "fintech" first. */
 function askRankReply(p: string): FakeReply {
   const people = JSON.parse(p.split("PEOPLE (JSON):\n")[1] ?? "[]") as { id: string; name: string; notes?: string; interests?: string[] }[];
@@ -38,6 +58,7 @@ export function e2eReply(req: FakeRequest): FakeReply {
   if (p.includes("I'm searching my own contacts")) return { json: { terms: ["fintech", "payments", "accra"] } };
   if (p.includes("I asked a question about my own network")) return askRankReply(p);
   if (p.includes("I jotted down one line")) return captureReply(p);
+  if (p.includes("I'm telling Inroads, my relationship notebook")) return inputReply(p);
   if (p.includes("relationship-intelligence researcher")) {
     return {
       searches: [{ query: "Adaeze Okafor Kestrel Ventures", results: [{ title: "Adaeze Okafor | Kestrel", url: "https://kestrel.example/team/adaeze" }] }],

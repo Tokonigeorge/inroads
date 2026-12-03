@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TopBar } from "@/features/v2/top-bar";
-import { CalendarDays, CircleUser, Mic, Users } from "lucide-react";
+import { CalendarDays, CircleUser, Users } from "lucide-react";
 
 /** The tabs Inroads 2 hasn't moved into yet: what's coming, and a way to the same thing in the current app. */
 const SECTIONS = {
   people: { Icon: Users, title: "People", soon: "People moves here soon, with each person's page led by your next move.", classic: { href: "/people", label: "Open People" } },
-  input: { Icon: Mic, title: "Input", soon: "Tell Inroads anything here: say or type what happened, and it logs it for you. Coming next.", classic: { href: "/today?capture=1", label: "Open Capture" } },
   events: { Icon: CalendarDays, title: "Events", soon: "Events move here after People.", classic: { href: "/rooms", label: "Open Events" } },
   you: { Icon: CircleUser, title: "You", soon: "Your goals, profile and settings move here.", classic: { href: "/goals", label: "Open Goals" } },
 } as const;
