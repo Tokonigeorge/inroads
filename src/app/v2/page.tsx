@@ -30,7 +30,7 @@ export default function BriefPage() {
 function BriefLoading() {
   return (
     <main className="v2-page" aria-busy="true">
-      <header className="v2-head">
+      <header className="v2-head ir-royal">
         <span className="ir-blob" />
         <TopBar />
         <span className="ir-skel" style={{ display: "block", height: 12, width: 140, marginBottom: 10 }} />
@@ -71,7 +71,7 @@ async function Brief() {
 
   return (
     <main className="v2-page">
-      <header className="v2-head">
+      <header className="v2-head ir-royal">
         <span className="ir-blob" />
         <TopBar />
         <span className="ir-pill v2-date ir-over">{dateLine(data.tz)} · Daily brief</span>

@@ -33,6 +33,7 @@ describe("Inroads 2 stylesheet", () => {
       ["on-blue", "blue", 4.5], ["blue", "surface", 4.5], ["blue", "paper", 4.5], ["blue-deep", "on-blue", 4.5], ["blue-deep", "blue-soft", 4.5],
       ["on-peach", "peach", 4.5], ["on-butter", "butter", 4.5], ["on-mint", "mint", 4.5], ["on-lilac", "lilac", 4.5], ["paper", "ink", 4.5],
       ["danger", "surface", 4.5], ["line-strong", "surface", 3], ["tomato", "paper", 3],
+      ["on-blue", "royal", 4.5], ["on-royal-muted", "royal", 4.5], ["blue-deep", "butter", 4.5],
     ];
     for (const [fg, bg, min] of pairs) expect(contrast(colour(fg), colour(bg)), `${fg} on ${bg}`).toBeGreaterThanOrEqual(min);
 });

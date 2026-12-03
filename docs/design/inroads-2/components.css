@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Shrikhand&display=swap");
 
-/* Inroads 2 components, Cream day: cream pages, blue for what you act on, one tomato script word, butter for faces. Every colour, size and timing comes from the tokens. */
+/* Inroads 2 components, Cream day with blue moments: cream pages, royal blue for the moments that matter, blue for what you act on, one script word (tomato on cream, white on blue), soft butter for faces. Every colour, size and timing comes from the tokens. */
 .ir { font-family: var(--font-body); color: var(--ink); -webkit-font-smoothing: antialiased; }
 .ir *, .ir *::before, .ir *::after { box-sizing: border-box; }
 .ir [hidden] { display: none !important; }
@@ -12,6 +12,11 @@
 .ir-over { position: relative; z-index: 1; }
 /* The one script word per screen. */
 .ir-script { font-family: var(--font-script); font-weight: 400; font-style: normal; color: var(--tomato); letter-spacing: 0; }
+/* A blue moment: a royal surface (the Brief's header, recaps, celebrations). Text turns white, the script word too. */
+.ir-royal { background: var(--royal); color: var(--on-blue); }
+.ir-royal .ir-script { color: var(--on-blue); }
+.ir-royal .ir-pill { background: color-mix(in srgb, var(--on-blue) 14%, transparent); color: var(--on-blue); }
+.ir-royal .ir-blob { background: color-mix(in srgb, var(--on-blue) 7%, transparent); }
 /* A small sticker (flower, heart, smile) where something good happened; at most one per screen. */
 .ir-sticker { position: absolute; width: 28px; height: 28px; z-index: 2; transform: rotate(var(--rot, 8deg)); pointer-events: none; animation: ir-bob 3.4s var(--ease-calm) infinite alternate; }
 .ir-sticker svg { display: block; width: 100%; height: 100%; }
@@ -44,7 +49,7 @@
 /* ---------- Avatar and the Inroads mark ---------- */
 .ir-av { --size: 40px; width: var(--size); height: var(--size); border-radius: var(--radius-pill); display: inline-grid; place-items: center; flex: none; font: 600 calc(var(--size) * 0.33)/1 var(--font-body); color: #fff; background: var(--violet); position: relative; overflow: hidden; }
 .ir-av img { width: 100%; height: 100%; object-fit: cover; }
-.ir-av--tomato { background: var(--tomato); } .ir-av--leaf { background: var(--leaf); } .ir-av--blue { background: var(--blue); } .ir-av--sun { background: var(--sun); color: var(--ink); }
+.ir-av--tomato { background: var(--tomato); } .ir-av--leaf { background: var(--leaf); } .ir-av--blue { background: var(--blue); } .ir-av--sun { background: var(--butter); color: var(--on-butter); }
 .ir-av--warm { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--leaf); }
 .ir-av--cooling { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--line-strong); }
 .ir-pair { display: inline-flex; } .ir-pair .ir-av + .ir-av { margin-left: -10px; box-shadow: 0 0 0 2px var(--surface); }
@@ -104,6 +109,7 @@
 .ir-move__name { margin: 0; font: 700 16px/1.25 var(--font-display); }
 .ir-move__why { margin: 0; font: 400 13px/1.45 var(--font-body); }
 .ir-move .ir-btn { background: var(--on-blue); color: var(--blue-deep); box-shadow: none; }
+.ir-move .ir-av { background: var(--butter); color: var(--on-butter); }
 .ir-move .ir-btn--ghost { background: transparent; color: var(--on-blue); box-shadow: inset 0 0 0 1.5px currentColor; }
 .ir-move a { color: inherit; }
 

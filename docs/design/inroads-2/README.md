@@ -10,7 +10,7 @@ The source of truth for Inroads 2's look (DECISIONS #215, Cream day from #221). 
 
 ## Brand book
 
-Inroads 2 is a relationship app that does the work with you: it notices, prepares and drafts, and you approve. The look is **Cream day**: soft because it's flat and rounded, fun because of one script word and a small sticker, calm because there's room. Blue is used boldly but only for what you act on.
+Inroads 2 is a relationship app that does the work with you: it notices, prepares and drafts, and you approve. The look is **Cream day**: soft because it's flat and rounded, fun because of one script word and a small sticker, calm because there's room. Blue is used boldly but only for what you act on, plus a few **blue moments**: the top of the Brief, recaps and celebrations become a royal blue surface with white text.
 
 ## Content fundamentals
 
@@ -25,9 +25,10 @@ Inroads 2 is a relationship app that does the work with you: it notices, prepare
 ## Visual foundations
 
 **Colour.** Pages are `paper` (warm cream, never white). Cards, rows and the input are `surface` (white) with a `line` edge; your own messages and quiet fills are `surface-sunk`. Text is `ink`, secondary text `ink-muted`.
-- `blue` means "act on this": move cards (blue with cream text and cream buttons), the selected tab, links. Nothing decorative is blue.
-- `tomato` is the one script word per screen (the name in the greeting, a celebration) and at most one small sticker.
-- `butter` is for faces only: avatars without a photo, and your own avatar.
+- `royal` is the blue-moment surface (the Brief's header, recaps, celebrations), with white text, `on-royal-muted` for secondary text and `royal-line` for tracks. The selected tab is royal.
+- `blue` means "act on this": move cards (blue with white text and white buttons), links, the ready banner. Nothing decorative is blue.
+- The one script word per screen is `tomato` on cream and white on blue. At most one small sticker per screen.
+- `butter` is a soft cream-butter for faces (avatars without a photo, your own) and progress bars. No bright yellow anywhere.
 - `lilac` carries why-tags; `mint` done and sent; `peach` due and overdue. Each has an `on-` colour for its text.
 - The main button by day is `ink` on cream. `danger` only for delete and errors, with the word.
 

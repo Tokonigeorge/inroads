@@ -4,6 +4,9 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed: Inroads 2 gets blue moments
+- The top of the Brief is now a royal blue panel with your name in white script. Moves and buttons use Inroads' original blue, and there's no bright yellow anywhere.
+
 ### Security: Next.js 16.4.3 → 16.4.6
 - Upgraded Next.js (and its lint config) to the patched release for a published security advisory. No code changes were needed.
 
